@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/default}" lang="id">
+<head><title>Pinjam Buku</title></head>
+<body>
+<div layout:fragment="content">
+  <div class="pt-4 pb-2 mb-3 border-bottom">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a th:href="@{/borrowings}">Peminjaman</a></li>
+        <li class="breadcrumb-item active">Pinjam Buku Baru</li>
+      </ol>
+    </nav>
+    <h1 class="h2 fw-bold">
+      <i class="bi bi-plus-circle me-2 text-primary"></i>Form Peminjaman Buku
+    </h1>
+  </div>
+  <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show">
+    <i class="bi bi-x-circle me-2"></i><span th:text="${errorMessage}"></span>
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+  </div>
+  <div class="row justify-content-center">
+    <div class="col-lg-7">
+      <div class="card border-0 shadow-sm">
+        <div class="card-header bg-info bg-opacity-10 border-0 py-3">
+          <p class="mb-0 text-info fw-semibold">
+            <i class="bi bi-info-circle me-2"></i>
+            Batas peminjaman: <strong>30 hari</strong>.
+            Denda keterlambatan: <strong>Rp 5.000/hari</strong>.
+          </p>
+        </div>
+        <div class="card-body p-4">
+          <form th:action="@{/borrowings/borrow}" method="post">
+            <div class="mb-4">
+              <label class="form-label fw-semibold">
+                Pilih Buku <span class="text-danger">*</span>
+                <span class="badge bg-success ms-1"
+                      th:text="${availableBooks.size()} + ' tersedia'"></span>
+              </label>
+              <select name="bookId" class="form-select" required>
+                <option value="" disabled selected>-- Pilih Buku yang Tersedia --</option>
+                <option th:each="book : ${availableBooks}"
+                        th:value="${book.id}"
+                        th:text="${book.title + ' — ' + (book.author ?: 'Unknown')}">
+                </option>
+              </select>
+              <div th:if="${#lists.isEmpty(availableBooks)}" class="form-text text-danger mt-1">
+                <i class="bi bi-exclamation-triangle me-1"></i>Semua buku sedang dipinjam.
+              </div>
+            </div>
+            <div class="mb-4">
+              <label class="form-label fw-semibold">
+                Pilih Anggota <span class="text-danger">*</span>
+              </label>
+              <select name="patronId" class="form-select" required>
+                <option value="" disabled selected>-- Pilih Anggota --</option>
+                <option th:each="patron : ${patrons}"
+                        th:value="${patron.id}"
+                        th:text="${patron.name + (patron.email != null ? ' (' + patron.email + ')' : '')}">
+                </option>
+              </select>
+              <div th:if="${#lists.isEmpty(patrons)}" class="form-text text-danger mt-1">
+                <i class="bi bi-exclamation-triangle me-1"></i>
+                Belum ada anggota. <a th:href="@{/patrons/new}">Tambah anggota baru.</a>
+              </div>
+            </div>
+            <div class="d-flex gap-2">
+              <button type="submit" class="btn btn-primary px-4"
+                      th:disabled="${#lists.isEmpty(availableBooks) or #lists.isEmpty(patrons)}">
+                <i class="bi bi-check-circle me-1"></i>Proses Peminjaman
+              </button>
+              <a th:href="@{/borrowings}" class="btn btn-outline-secondary px-4">
+                <i class="bi bi-x-circle me-1"></i>Batal
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

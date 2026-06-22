@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/default}" lang="id">
+<head><title>Daftar Anggota</title></head>
+<body>
+<div layout:fragment="content">
+  <div class="d-flex justify-content-between align-items-center pt-4 pb-2 mb-3 border-bottom">
+    <h1 class="h2 fw-bold"><i class="bi bi-people me-2 text-success"></i>Manajemen Anggota</h1>
+    <a th:href="@{/patrons/new}" class="btn btn-success btn-sm">
+      <i class="bi bi-person-plus me-1"></i>Tambah Anggota
+    </a>
+  </div>
+  <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show">
+    <i class="bi bi-check-circle me-2"></i><span th:text="${successMessage}"></span>
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+  </div>
+  <div th:if="${errorMessage}" class="alert alert-danger alert-dismissible fade show">
+    <i class="bi bi-x-circle me-2"></i><span th:text="${errorMessage}"></span>
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+  </div>
+  <div class="card border-0 shadow-sm">
+    <div class="card-header bg-white py-3">
+      <span class="fw-semibold">Total <span th:text="${patrons.size()}">0</span> anggota terdaftar</span>
+    </div>
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover mb-0">
+          <thead class="table-light">
+            <tr>
+              <th class="ps-3" style="width:50px">#</th>
+              <th>Nama</th><th>Email</th><th>No. Telepon</th><th>Alamat</th>
+              <th class="text-center">Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr th:if="${#lists.isEmpty(patrons)}">
+              <td colspan="6" class="text-center py-5 text-muted">
+                <i class="bi bi-people fs-3 d-block mb-2"></i>Belum ada anggota terdaftar
+              </td>
+            </tr>
+            <tr th:each="patron, stat : ${patrons}">
+              <td class="ps-3 text-muted" th:text="${stat.count}"></td>
+              <td>
+                <div class="d-flex align-items-center gap-2">
+                  <div class="avatar-circle bg-success text-white">
+                    <span th:text="${patron.name.substring(0,1).toUpperCase()}"></span>
+                  </div>
+                  <span class="fw-semibold" th:text="${patron.name}"></span>
+                </div>
+              </td>
+              <td th:text="${patron.email ?: '-'}"></td>
+              <td th:text="${patron.phoneNumber ?: '-'}"></td>
+              <td class="text-truncate" style="max-width:150px"
+                  th:text="${patron.address ?: '-'}"></td>
+              <td class="text-center">
+                <a th:href="@{/patrons/edit/{id}(id=${patron.id})}"
+                   class="btn btn-sm btn-outline-warning me-1" title="Edit">
+                  <i class="bi bi-pencil"></i>
+                </a>
+                <a th:href="@{/patrons/delete/{id}(id=${patron.id})}"
+                   class="btn btn-sm btn-outline-danger" title="Hapus"
+                   onclick="return confirmDelete('Hapus anggota ini?')">
+                  <i class="bi bi-trash"></i>
+                </a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

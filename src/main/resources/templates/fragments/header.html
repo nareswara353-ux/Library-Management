@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="header">
+  <header class="navbar navbar-dark sticky-top bg-dark flex-md-nowrap p-0 shadow py-2">
+    <a class="navbar-brand col-md-3 col-lg-2 me-0 px-3 fs-5 fw-bold text-white text-decoration-none" th:href="@{/books}">
+      <i class="bi bi-journals me-2 text-info"></i>Library System
+    </a>
+    <div class="navbar-nav px-3">
+      <div class="nav-item text-nowrap">
+        <span class="text-white me-3 small" th:if="${session != null and session.user != null}" th:text="'Halo, ' + ${session.user.name}"></span>
+        <span class="text-white-50 small me-3" th:unless="${session != null and session.user != null}">
+          <i class="bi bi-person-circle me-1"></i>Librarian Mode
+        </span>
+      </div>
+    </div>
+  </header>
+</div>
+</body>
+</html>

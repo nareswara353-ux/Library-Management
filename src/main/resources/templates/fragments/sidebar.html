@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="sidebar" class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse shadow-sm min-vh-100" id="sidebarMenu">
+  <div class="position-sticky pt-4">
+    <ul class="nav flex-column gap-1 px-2">
+      <li class="nav-item">
+        <a class="nav-link p-3 rounded text-dark d-flex align-items-center text-decoration-none" th:href="@{/books}">
+          <i class="bi bi-book fs-5 me-3 text-primary"></i>
+          <span class="fw-semibold">Manajemen Buku</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link p-3 rounded text-dark d-flex align-items-center text-decoration-none" th:href="@{/borrowings}">
+          <i class="bi bi-arrow-left-right fs-5 me-3 text-warning"></i>
+          <span class="fw-semibold">Peminjaman Buku</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link p-3 rounded text-dark d-flex align-items-center text-decoration-none" th:href="@{/borrowings/overdue}">
+          <i class="bi bi-exclamation-triangle fs-5 me-3 text-danger"></i>
+          <span class="fw-semibold">Buku Overdue</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</div>
+</body>
+</html>

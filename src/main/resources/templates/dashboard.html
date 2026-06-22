@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/default}" lang="id">
+<head><title>Dashboard</title></head>
+<body>
+<div layout:fragment="content">
+
+  <div class="d-flex justify-content-between align-items-center pt-4 pb-2 mb-3 border-bottom">
+    <h1 class="h2 fw-bold"><i class="bi bi-speedometer2 me-2 text-primary"></i>Dashboard</h1>
+    <a th:href="@{/borrowings/new}" class="btn btn-primary btn-sm">
+      <i class="bi bi-plus-circle me-1"></i>Pinjam Buku Baru
+    </a>
+  </div>
+
+  <div th:if="${successMessage}" class="alert alert-success alert-dismissible fade show">
+    <i class="bi bi-check-circle me-2"></i><span th:text="${successMessage}"></span>
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+  </div>
+
+  <div class="row g-4 mb-4">
+    <!-- Total Buku -->
+    <div class="col-xl-3 col-md-6">
+      <div class="card stat-card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <p class="text-muted small mb-1">Total Buku</p>
+              <h2 class="fw-bold mb-0 text-primary" th:text="${totalBooks}">0</h2>
+              <small class="text-success">
+                <i class="bi bi-check-circle me-1"></i>
+                <span th:text="${availableBooks}">0</span> tersedia
+              </small>
+            </div>
+            <div class="stat-icon bg-primary bg-opacity-10 rounded-circle p-3">
+              <i class="bi bi-journals text-primary fs-4"></i>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer bg-transparent border-0">
+          <a th:href="@{/books}" class="text-primary text-decoration-none small">
+            Lihat semua buku <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+    <!-- Total Anggota -->
+    <div class="col-xl-3 col-md-6">
+      <div class="card stat-card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <p class="text-muted small mb-1">Total Anggota</p>
+              <h2 class="fw-bold mb-0 text-success" th:text="${totalPatrons}">0</h2>
+              <small class="text-muted">anggota terdaftar</small>
+            </div>
+            <div class="stat-icon bg-success bg-opacity-10 rounded-circle p-3">
+              <i class="bi bi-people text-success fs-4"></i>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer bg-transparent border-0">
+          <a th:href="@{/patrons}" class="text-success text-decoration-none small">
+            Lihat semua anggota <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+    <!-- Peminjaman Aktif -->
+    <div class="col-xl-3 col-md-6">
+      <div class="card stat-card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <p class="text-muted small mb-1">Peminjaman Aktif</p>
+              <h2 class="fw-bold mb-0 text-warning" th:text="${activeBorrowings}">0</h2>
+              <small class="text-muted">sedang dipinjam</small>
+            </div>
+            <div class="stat-icon bg-warning bg-opacity-10 rounded-circle p-3">
+              <i class="bi bi-arrow-left-right text-warning fs-4"></i>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer bg-transparent border-0">
+          <a th:href="@{/borrowings}" class="text-warning text-decoration-none small">
+            Lihat peminjaman <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+    <!-- Overdue -->
+    <div class="col-xl-3 col-md-6">
+      <div class="card stat-card border-0 shadow-sm h-100">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start">
+            <div>
+              <p class="text-muted small mb-1">Buku Overdue</p>
+              <h2 class="fw-bold mb-0 text-danger" th:text="${overdueBorrowings}">0</h2>
+              <small class="text-danger">melewati batas waktu</small>
+            </div>
+            <div class="stat-icon bg-danger bg-opacity-10 rounded-circle p-3">
+              <i class="bi bi-exclamation-triangle text-danger fs-4"></i>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer bg-transparent border-0">
+          <a th:href="@{/borrowings/overdue}" class="text-danger text-decoration-none small">
+            Lihat overdue <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white border-bottom d-flex justify-content-between align-items-center py-3">
+          <h5 class="mb-0 fw-semibold">
+            <i class="bi bi-clock-history me-2 text-primary"></i>Peminjaman Terbaru
+          </h5>
+          <a th:href="@{/borrowings}" class="btn btn-outline-primary btn-sm">Lihat Semua</a>
+        </div>
+        <div class="card-body p-0">
+          <div class="table-responsive">
+            <table class="table table-hover mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th class="ps-3">Buku</th>
+                  <th>Anggota</th>
+                  <th>Tanggal Pinjam</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr th:if="${#lists.isEmpty(recentBorrowings)}">
+                  <td colspan="4" class="text-center py-4 text-muted">
+                    <i class="bi bi-inbox fs-4 d-block mb-2"></i>Belum ada data peminjaman
+                  </td>
+                </tr>
+                <tr th:each="record : ${recentBorrowings}">
+                  <td class="ps-3 fw-semibold" th:text="${record.book.title}"></td>
+                  <td th:text="${record.patron.name}"></td>
+                  <td th:text="${#temporals.format(record.borrowDate, 'dd MMM yyyy')}"></td>
+                  <td>
+                    <span th:if="${record.isReturned}" class="badge bg-success">Dikembalikan</span>
+                    <span th:unless="${record.isReturned}" class="badge bg-warning text-dark">Dipinjam</span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card border-0 shadow-sm">
+        <div class="card-header bg-white border-bottom py-3">
+          <h5 class="mb-0 fw-semibold"><i class="bi bi-lightning me-2 text-warning"></i>Quick Actions</h5>
+        </div>
+        <div class="card-body">
+          <div class="d-grid gap-2">
+            <a th:href="@{/borrowings/new}" class="btn btn-primary">
+              <i class="bi bi-plus-circle me-2"></i>Pinjam Buku
+            </a>
+            <a th:href="@{/books/new}" class="btn btn-outline-primary">
+              <i class="bi bi-book me-2"></i>Tambah Buku
+            </a>
+            <a th:href="@{/patrons/new}" class="btn btn-outline-success">
+              <i class="bi bi-person-plus me-2"></i>Tambah Anggota
+            </a>
+            <a th:href="@{/borrowings/overdue}" class="btn btn-outline-danger">
+              <i class="bi bi-exclamation-triangle me-2"></i>Cek Overdue
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
